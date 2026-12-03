@@ -1,5 +1,5 @@
 {
-  "name": "@local/livedoc",
+  "name": "dsh-livedoc",
   "version": "1.0.0",
   "description": "活文档维护器：一个对象一份文档，每轮就地更新「当前状态」、只在文末追加「变更历史」。给 AI 写报告/交接/计划用。",
   "type": "module",
@@ -31,7 +31,7 @@
         "fs:write:<doc>（仅在 init/update/note/migrate 时写调用方显式指定的路径）",
         "fs:write:<doc目录>/.<doc名>.<pid>.tmp（原子写的中转文件，rename 后即消失）"
       ],
-      "source": "local:G:/AI PGRM/DSH/plugins/livedoc",
+      "source": "npm:dsh-livedoc",
       "noRuntimeHooks": true
     }
   },

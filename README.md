@@ -47,8 +47,8 @@ open: []
 零依赖，只要有 Node ≥ 18。
 
 ```bash
-npm i -g @local/livedoc          # 或
-npx @local/livedoc --help
+npm i -g dsh-livedoc          # 或
+npx dsh-livedoc --help
 ```
 
 不装也行，直接 `node bin/livedoc.mjs <命令>`。
