@@ -1,0 +1,62 @@
+{
+  "name": "@local/livedoc",
+  "version": "1.0.0",
+  "description": "活文档维护器：一个对象一份文档，每轮就地更新「当前状态」、只在文末追加「变更历史」。给 AI 写报告/交接/计划用。",
+  "type": "module",
+  "bin": {
+    "livedoc": "./bin/livedoc.mjs"
+  },
+  "main": "./lib/doc.mjs",
+  "exports": {
+    ".": "./lib/doc.mjs",
+    "./sections": "./lib/sections.mjs",
+    "./frontmatter": "./lib/frontmatter.mjs",
+    "./io": "./lib/io.mjs",
+    "./cli": "./lib/cli.mjs",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "bin",
+    "lib",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "dsh": {
+    "forge": {
+      "effects": [
+        "fs:read:<doc>（读活的活文档，只读）",
+        "fs:write:<doc>（仅在 init/update/note/migrate 时写调用方显式指定的路径）",
+        "fs:write:<doc目录>/.<doc名>.<pid>.tmp（原子写的中转文件，rename 后即消失）"
+      ],
+      "source": "local:G:/AI PGRM/DSH/plugins/livedoc",
+      "noRuntimeHooks": true
+    }
+  },
+  "keywords": [
+    "living-document",
+    "markdown",
+    "changelog",
+    "ai-agent",
+    "dsh"
+  ],
+  "license": "MIT",
+  "author": "Kewei Chen <wodaimnd@users.noreply.github.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wodaimnd/livedoc.git"
+  },
+  "homepage": "https://github.com/wodaimnd/livedoc#readme",
+  "bugs": {
+    "url": "https://github.com/wodaimnd/livedoc/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "test": "node --test --test-force-exit \"tests/*.test.mjs\"",
+    "prepublishOnly": "node --test --test-force-exit \"tests/*.test.mjs\""
+  }
+}
